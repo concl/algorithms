@@ -149,6 +149,7 @@ template<typename K, typename V> ostream& operator<< (ostream &cout, map<K, V> c
 template<typename A, typename Hash> ostream& operator<< (ostream &cout, unordered_set<A, Hash> const &s);
 template<typename A> ostream& operator<< (ostream &cout, set<A> const &s);
 template<typename A> ostream& operator<< (ostream &cout, multiset<A> const &s);
+template<typename T, typename C, typename Cmp> ostream& operator<< (ostream &cout, priority_queue<T, C, Cmp> const &q);
 template<typename K, typename V = null_type> ostream& operator<<(ostream &os, OST<K,V> const& s);
 
 // print pairs
@@ -222,6 +223,21 @@ ostream& operator<< (ostream &cout, multiset<A> const &s) {
         cout << *it;
     }
     return cout << "}";
+}
+
+// print priority queues (in pop order: top first)
+template<typename T, typename C, typename Cmp>
+ostream& operator<< (ostream &cout, priority_queue<T, C, Cmp> const &q) {
+    auto copy = q;
+    cout << "[";
+    bool first = true;
+    while (!copy.empty()) {
+        if (!first) cout << ", ";
+        cout << copy.top();
+        copy.pop();
+        first = false;
+    }
+    return cout << "]";
 }
 
 template<typename K, typename V>
