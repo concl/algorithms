@@ -176,7 +176,7 @@ def run_cpp(
         is_windows=is_windows,
     ):
         return None
-    return run_program(executable_path, input_file, output_file)
+    return run_program([executable_path], input_file, output_file)
 
 
 def compare_with_sample(is_windows: bool) -> None:
